@@ -1,15 +1,20 @@
+import crypto from "crypto";
+
+
 const hash = async (password: string): Promise<string> => {
-    // todo: your hashing function goes here
-    return Promise.resolve(password);
-}
+    const hashed = crypto
+        .createHash("sha256")
+        .update(password)
+        .digest("hex");
+    return Promise.resolve(hashed);
+};
 
 const compare = async (password: string, comp: string): Promise<boolean> => {
-    // todo: your comparison function goes here
-    if (password === comp) {
-        return Promise.resolve(true)
-    } else {
-        return Promise.resolve(false)
-    }
-}
+    const hashed = crypto
+        .createHash("sha256")
+        .update(password)
+        .digest("hex");
+    return Promise.resolve(hashed === comp);
+};
 
-export {hash, compare}
+export {hash, compare};
